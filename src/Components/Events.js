@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 function Events() {
   return (
@@ -9,9 +8,10 @@ function Events() {
       </div>
       <div className="author-page-card events-announcement">
         <span className="author-page-icon" aria-hidden="true">✦</span>
-        <h2>No upcoming events announced</h2>
-        <p>Check back for readings, signings, and other author events.</p>
-        <Link className="author-page-link" to="/contact">Invite Anna to an event</Link>
+        <h2>Dark Scholars Release Day</h2>
+        <p className="event-date">
+          Spring Equinox · <time dateTime="2027-03-20">March 20, 2027</time>
+        </p>
       </div>
     </section>
   );
