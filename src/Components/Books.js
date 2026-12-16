@@ -72,14 +72,13 @@ function Books() {
                 Pre-order Dark Scholars
               </a>
             ) : (
-              <a
+              <button
                 className="preorder-link preorder-link-pending"
-                href={undefined}
-                aria-disabled="true"
-                onClick={(event) => event.preventDefault()}
+                type="button"
+                disabled
               >
                 Available for Pre-order December 21st
-              </a>
+              </button>
             )}
           </div>
         </div>
