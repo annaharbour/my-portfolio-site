@@ -34,13 +34,6 @@ function Books() {
       </div>
       <article className="author-page-card book-showcase">
         <div className="book-layout">
-          <div className="book-summary">
-            <p className="book-eyebrow">The Dark Scholars Duology</p>
-            <h2>Dark Scholars</h2>
-            <p className="book-format-list">
-              Available in hardcover, paperback, and ebook.
-            </p>
-          </div>
           <div className="book-formats" aria-label="Dark Scholars book formats">
             {bookFormats.map((format) => (
               <figure className={`book-format${format.comingSoon ? ' book-format-coming-soon' : ''}`} key={format.name}>
@@ -52,34 +45,43 @@ function Books() {
               </figure>
             ))}
           </div>
-          <div className="book-details">
-            <div className="book-blurb">
-              <p className="book-blurb-lead">
-                Welcome to the ivy league of the dark sciences, where chemistry and magic are one and the same.
-              </p>
-              <p>
-                The Lockwood twins have learned how to transmute metals into gold and formulate magical elixirs that bestow elemental powers. But when an experiment on an elemental spirit goes horribly awry and Lillian Lockwood is caught dabbling in forbidden practices, they are cast out of their university of the dark sciences and branded as dangerous mavericks.
-              </p>
-              <p>
-                At a university across the sea, Lillian and her twin brother Adrian must find a way for her to conduct her alchemical experiments in secret and finish her thesis, while he is forced to fight for his life in arcane training against their mercenary peers.
-              </p>
-              <p>
-                To complete their educations, they’ll need to survive the series of elemental killings across campus and the fatal hazing rituals of a secret society, all while under the watchful eye of the brooding spirit-slayer, Zander, who is charged with keeping the Lockwoods out of trouble, even if it means ending their lives.
+          <div className="book-copy">
+            <div className="book-summary">
+              <p className="book-eyebrow">The Dark Scholars Duology</p>
+              <h2>Dark Scholars</h2>
+              <p className="book-format-list">
+                Available in hardcover, paperback, and ebook.
               </p>
             </div>
-            {preorderUrl ? (
-              <a className="preorder-link" href={preorderUrl} target="_blank" rel="noreferrer">
-                Pre-order Dark Scholars
-              </a>
-            ) : (
-              <button
-                className="preorder-link preorder-link-pending"
-                type="button"
-                disabled
-              >
-                Available for Pre-order December 21st
-              </button>
-            )}
+            <div className="book-details">
+              <div className="book-blurb">
+                <p className="book-blurb-lead">
+                  Welcome to the ivy league of the dark sciences, where chemistry and magic are one and the same.
+                </p>
+                <p>
+                  The Lockwood twins have learned how to transmute metals into gold and formulate magical elixirs that bestow elemental powers. But when an experiment on an elemental spirit goes horribly awry and Lillian Lockwood is caught dabbling in forbidden practices, they are cast out of their university of the dark sciences and branded as dangerous mavericks.
+                </p>
+                <p>
+                  At a university across the sea, Lillian and her twin brother Adrian must find a way for her to conduct her alchemical experiments in secret and finish her thesis, while he is forced to fight for his life in arcane training against their mercenary peers.
+                </p>
+                <p>
+                  To complete their educations, they’ll need to survive the series of elemental killings across campus and the fatal hazing rituals of a secret society, all while under the watchful eye of the brooding spirit-slayer, Zander, who is charged with keeping the Lockwoods out of trouble, even if it means ending their lives.
+                </p>
+              </div>
+              {preorderUrl ? (
+                <a className="preorder-link" href={preorderUrl} target="_blank" rel="noreferrer">
+                  Pre-order Dark Scholars
+                </a>
+              ) : (
+                <button
+                  className="preorder-link preorder-link-pending"
+                  type="button"
+                  disabled
+                >
+                  Available for Pre-order December 21st
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </article>

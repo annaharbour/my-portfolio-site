@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { Spin as Hamburger } from 'hamburger-react';
 import Links from './Links';
 
+const MOBILE_NAV_QUERY = '(max-width: 650px), (max-width: 1024px) and (max-height: 500px) and (orientation: landscape), (min-width: 651px) and (max-width: 800px) and (orientation: portrait)';
+
 function Nav({ selected, handleSelection }) {
   const [isOpen, setOpen] = useState(false);
-  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 650);
+  const [isSmallScreen, setIsSmallScreen] = useState(() => window.matchMedia(MOBILE_NAV_QUERY).matches);
   
 
   const pages = ['About', 'Books', 'Events', 'Contact'];
@@ -21,7 +23,7 @@ function Nav({ selected, handleSelection }) {
 
   useEffect(() => {
     const handleResize = () => {
-      setIsSmallScreen(window.innerWidth <= 650);
+      setIsSmallScreen(window.matchMedia(MOBILE_NAV_QUERY).matches);
       setOpen(false); 
     };
 

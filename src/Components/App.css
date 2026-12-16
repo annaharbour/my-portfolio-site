@@ -153,6 +153,53 @@ nav a:hover{
   color: var(--gold-bright);
 }
 
+@media (min-width: 651px) and (max-width: 800px) and (orientation: portrait) {
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    z-index: 1;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(16, 13, 8, 0.96);
+    visibility: hidden;
+    transition: right 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .nav.open {
+    right: 0;
+    visibility: visible;
+  }
+
+  .nav ul {
+    width: auto;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav li {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+  }
+
+  .hamburger {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2;
+    display: block;
+  }
+
+  .links {
+    right: 1rem;
+  }
+}
+
 /* Skills and Courses */
 .skills-and-coursework {
   font-family: "EB Garamond", serif;
@@ -431,26 +478,26 @@ span.name-value {
 
 .book-layout {
   display: grid;
-  grid-template-areas:
-    "formats summary"
-    "formats details";
   grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
-  grid-template-rows: auto 1fr;
   align-items: start;
   gap: clamp(2rem, 5vw, 4rem);
 }
 
 .book-summary {
-  grid-area: summary;
   text-align: left;
 }
 
 .book-formats {
-  grid-area: formats;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 1.5rem;
+}
+
+.book-copy {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
 }
 
 .book-format {
@@ -508,7 +555,6 @@ span.name-value {
 }
 
 .book-details {
-  grid-area: details;
   text-align: left;
 }
 
@@ -532,7 +578,7 @@ span.name-value {
 .book-summary .book-format-list {
   color: var(--muted);
   font-size: 1.25rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 0;
   text-align: left;
 }
 
@@ -880,37 +926,6 @@ i.demo-link:hover {
 }
 
 @media (max-width: 900px){
-  .book-layout {
-    grid-template-areas:
-      "summary"
-      "formats"
-      "details";
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  .book-formats {
-    max-width: 38rem;
-    margin: 0 auto;
-  }
-
-  .book-format img {
-    max-height: 18rem;
-  }
-
-  .book-details {
-    text-align: center;
-  }
-
-  .book-summary {
-    text-align: center;
-  }
-
-  .book-summary .book-eyebrow,
-  .book-summary .book-format-list {
-    text-align: center;
-  }
-
   .contact {
     padding: 1rem;
     flex-direction: column;
@@ -931,9 +946,46 @@ i.demo-link:hover {
   }
 }
 
-@media (max-width: 650px)  {
+@media (max-width: 650px), (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) {
 
- 
+  .book-layout {
+    grid-template-areas:
+      "summary"
+      "formats"
+      "details";
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .book-copy {
+    display: contents;
+  }
+
+  .book-summary {
+    grid-area: summary;
+    text-align: center;
+  }
+
+  .book-formats {
+    grid-area: formats;
+    max-width: 38rem;
+    margin: 0 auto;
+  }
+
+  .book-format img {
+    max-height: 18rem;
+  }
+
+  .book-details {
+    grid-area: details;
+    text-align: center;
+  }
+
+  .book-summary .book-eyebrow,
+  .book-summary .book-format-list {
+    text-align: center;
+  }
+
   header h1 {
     font-size: 2rem;
     text-align: center;

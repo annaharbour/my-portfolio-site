@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { send } from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 
 const EMAILJS_SERVICE_ID = 'service_7r0fd8k';
 const EMAILJS_TEMPLATE_ID = 'template_7lqw69s';
@@ -43,7 +43,7 @@ function Contact() {
     };
 
     try {
-      await send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, emailPayload, EMAILJS_PUBLIC_KEY);
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, emailPayload, EMAILJS_PUBLIC_KEY);
       setSubmissionStatus('Thank you! Your message has been sent.');
       formElement.reset();
     } catch (error) {
