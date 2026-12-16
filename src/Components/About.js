@@ -1,47 +1,18 @@
+import Links from './Links';
+
 function About() {
   return (
-    <div className="about">
-      <img src="/images/optimized-desk.JPG" className="pic" alt="Anna at desk" />
+    <section className="about author-about">
+      <img src="/images/Optimized-redshirt.jpg" className="pic" alt="Anna Harbour outdoors" />
       <div className="bio">
-        <h1 className="bio-heading">
-          <span className="let">let</span>
-          <span className="developer"> developer </span>
-          = {"{ "}
-          <br></br>
-          <span className="name-property">firstName:</span>
-          <span className="name-value"> 'Anna'</span>,
-          <br></br>
-          <span className="name-property"> lastName:</span>
-          <span className="name-value"> 'Harbour'</span>
-          <br></br>
-          {"}"}
-        </h1>
-        
+        <p className="author-kicker">Meet the author</p>
+        <h1 className="bio-heading">Anna Harbour</h1>
         <p>
-          Hi, I'm Anna, a full-stack software developer and lover of learning. My tendency to
-          avidly consume books, articles, podcasts, and tutorials is fueled by an 
-          insatiable curiosity. Despite my intellectual proclivities, I'm also
-          an extrovert and health enthusiast who enjoys sand volleyball, yoga,
-          running, and any activity within sight of water, trails, or mountains.
+         Anna Harbour writes dark fantasy and sci-fi novels with clever protagonists and scorching hot romantic interests. In her youth, Anna was awarded a trophy inscribed with the dubious moniker “most likely to fall for a fictional character” and now finds great satisfaction creating worlds to fill with characters she hopes others will fall in love with. So far, the closest thing she’s found to magic in the real world is yoga. She lives in North Carolina and loves both the mountains and the sea. When she’s not at her keyboard writing or coding, she runs and hikes long distances while having conversations in her mind.
         </p>
-        <div className="bio-links">
-          {/* <button>
-            <i className="fa-solid fa-file"></i>   
-            Resume
-          </button>
-          <button>
-            <i className="fa-solid fa-file-arrow-down"></i>
-               Download Resume
-          </button> */}
-          <a href="https://github.com/AnnaHarbour" target="_blank" rel="noreferrer noopener">
-            <button>
-              <i className="fa-brands fa-github"></i>
-                Github
-            </button>
-          </a>
-        </div>
+        <Links className="author-social-links" />
       </div>
-    </div>
+    </section>
   );
 }
 

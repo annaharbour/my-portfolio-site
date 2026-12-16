@@ -1,10 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=M+PLUS+1+Code&family=Source+Code+Pro&display=swap");
-
-@import url("https://fonts.googleapis.com/css2?family=M+PLUS+1+Code&family=Source+Code+Pro&display=swap");
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@200;300&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600;700&display=swap");
 
 /* Universal */
+
+:root {
+  --ink: #100d08;
+  --surface: #1d170d;
+  --surface-raised: #2a2112;
+  --gold: #d6a52b;
+  --gold-bright: #f4d45e;
+  --gold-deep: #a87516;
+  --cream: #f4ecda;
+  --muted: #d2c3a3;
+}
 
 * {
   box-sizing: border-box;
@@ -12,11 +19,13 @@
 }
 
 body {
-  background-color: #252526;
+  background-color: var(--ink);
+  color: var(--cream);
+  font-family: "EB Garamond", serif;
 }
 
 p {
-  font-family: "Roboto", sans-serif;
+  font-family: "EB Garamond", serif;
   font-weight: 300;
   font-size: 1.3rem;
   text-align: justify; 
@@ -24,8 +33,13 @@ p {
 
 h1 {
   text-align: left;
-  font-family: "M Plus 1 Code", sans-serif;
+  font-family: "Cinzel", serif;
 
+}
+
+h2,
+h3 {
+  font-family: "Cinzel", serif;
 }
 
 button {
@@ -37,28 +51,40 @@ button {
 /* Header */
 
 .header-and-nav {
-  background-color: #1e1e1e;
+  position: relative;
+  background-color: var(--ink);
+}
+
+.nav-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
 }
 
 header {
-  font-family: "M Plus 1 Code", sans-serif; 
-  color: #27c3df;
-  padding: 1rem;
+  position: relative;
+  font-family: "Cinzel", serif; 
+  color: var(--gold-bright);
+  padding: 0 0 1rem;
   font-size: 2rem;
   display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 header img {
-  margin: 0 2rem;
-  border-radius: 50%;
-  width: 10rem;
-  align-self: center;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0;
 }
 .headers {
-  display: inline-block;
-  justify-content: space-around;
+  display: block;
   margin: 1rem;
-  margin-top: 3rem;
+  text-align: center;
 }
 header h2 {
   font-weight: 200;
@@ -82,28 +108,28 @@ nav ul {
 
 nav li.selected a,
 nav a.selected {
-  color: #27c3df;
-  text-shadow: 0 2.5px 5px rgba(39, 195, 223, 0.8); 
+  color: var(--gold-bright);
+  text-shadow: 0 2.5px 5px rgba(244, 212, 94, 0.75); 
 
 }
 nav li {
-  font-family: "Roboto", sans-serif;  
+  font-family: "EB Garamond", serif;  
   font-weight: 100;
   padding: 0.5rem;
   font-weight: 200;
   font-size: 2rem;
 }
 nav li:hover {
-  color: #27c3df;
+  color: var(--gold-bright);
 }
 
 nav a{
-  color:#B267E6;;
+  color: var(--gold);
   text-decoration: none;
 }
 
 nav a:hover{
-  color: #27c3df;
+  color: var(--gold-bright);
 }
 
 .hamburger {
@@ -114,21 +140,22 @@ nav a:hover{
   position: absolute;
   top: 1rem;
   right: 3rem;
+  z-index: 3;
   display: flex;
   flex-direction: row;
 }
 .links i {
   font-size: 2rem;
   margin: 0.4rem;
-  color: #b267e6;
+  color: var(--gold);
 }
 .links i:hover {
-  color: #27c3df;
+  color: var(--gold-bright);
 }
 
 /* Skills and Courses */
 .skills-and-coursework {
-  font-family: "Source Code Pro", monospace;
+  font-family: "EB Garamond", serif;
 
 }
 
@@ -141,11 +168,11 @@ nav a:hover{
 }
 
 .skills-and-coursework h1 {
-  color: #cd9731;
+  color: var(--gold-bright);
 }
 
 .skill {
-  color: #ec5598;
+  color: var(--gold);
   font-size: 2rem;
   z-index: -1;
   margin: 2rem;
@@ -174,25 +201,25 @@ nav a:hover{
 }
 
 .resources-and-courses {
-  background-color: #1e1e1e;
+  background-color: var(--surface);
   padding: 2rem;
 }
 
 .courses {
-  color: white;
+  color: var(--cream);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  font-family: "Roboto", sans-serif;
+  font-family: "EB Garamond", serif;
 
 }
 
 .platform h2 {
-  color: #ffa500;
+  color: var(--gold-bright);
   margin-top: 2rem;
 }
 
 .courses h6 {
-  color: #27c3df;
+  color: var(--gold);
 
 }
 
@@ -207,7 +234,7 @@ h3 {
 }
 
 .courses i {
-  color: #ffa500;
+  color: var(--gold);
   margin: .5rem;
 }
 
@@ -237,7 +264,7 @@ h3 {
   margin: 0 auto;
   width: 25rem;
   border-radius: 5px;
-  box-shadow: 1rem black;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.45);
 }
 
 .bio {
@@ -245,11 +272,11 @@ h3 {
   width: 70%;
   border-radius: 5px;
   padding: 1rem;
-  background-color: #1e1e1e;
+  background-color: var(--surface);
 }
 
 .bio-heading {
-  color: white;
+  color: var(--cream);
   font-size: 3rem;
 }
 
@@ -261,20 +288,21 @@ h3 {
 }
 
 .bio-links button {
-  background-color: #6A9955;
+  background-color: var(--gold);
+  color: var(--ink);
   border: none;
   border-radius: 50px;
   padding: 1rem;
   width: 15rem;
-  box-shadow: 0 0 1rem 1rem #252526;
+  box-shadow: 0 0 1rem 1rem var(--ink);
   font-size: 1.1rem;
   font-weight: bold;
-  font-family: 'Roboto', sans-serif
+  font-family: "EB Garamond", serif;
 }
 
 .bio-links button:hover {
-  background-color: #4caf50;
-  box-shadow: 0 0rem 0rem 0rem #252526;
+  background-color: var(--gold-bright);
+  box-shadow: 0 0 0 0 var(--ink);
   transform: translateY(5%);
 }
 
@@ -283,26 +311,26 @@ h3 {
 }
 
 span.let {
-  color: #055099
+  color: var(--gold-deep)
 }
 
 span.developer {
-  color: #27C3DF;
+  color: var(--gold-bright);
 }
 
 span.name-property {
   margin-left: 20px;
-  color: #6A9955;
+  color: var(--muted);
 }
 
 span.name-value {
-  color: #D9911A
+  color: var(--gold)
 }
 
 .bio p {
   margin: 2rem auto 3rem;
   text-align: justify;
-  color: white;
+  color: var(--cream);
   line-height: 2.2rem;
 }
 
@@ -338,26 +366,422 @@ span.name-value {
 
 .email h1 {
   margin-top: 1rem;
-  color: #6a9955;
+  color: var(--gold-bright);
+}
+
+.author-page {
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding: 3rem 0 5rem;
+}
+
+.author-page .page-heading {
+  color: var(--gold-bright);
+  margin-bottom: 1.5rem;
+}
+
+.author-page-card {
+  border: 1px solid rgba(214, 165, 43, 0.35);
+  border-radius: 0.75rem;
+  background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+  color: var(--cream);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.22);
+}
+
+.author-page-card h2 {
+  color: var(--gold-bright);
+  font-family: "Cinzel", serif;
+  margin-bottom: 1rem;
+}
+
+.author-page-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  text-align: center;
+}
+
+.events-announcement {
+  max-width: 48rem;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.author-page-icon {
+  display: block;
+  color: var(--gold);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.author-page-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.author-page-link:hover {
+  color: var(--cream);
+}
+
+.book-showcase {
+  margin: 2rem auto;
+}
+
+.book-layout {
+  display: grid;
+  grid-template-areas:
+    "formats summary"
+    "formats details";
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.book-summary {
+  grid-area: summary;
+  text-align: left;
+}
+
+.book-formats {
+  grid-area: formats;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.book-format {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+
+.book-cover {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-height: 22rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.book-format img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.75rem 0.8rem rgba(0, 0, 0, 0.45));
+}
+
+.book-format-coming-soon img {
+  filter: grayscale(0.65) drop-shadow(0 0.75rem 0.8rem rgba(0, 0, 0, 0.45));
+}
+
+.book-format-coming-soon .book-cover {
+  width: min(100%, 22rem);
+  max-height: none;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.book-format-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background-color: rgba(16, 13, 8, 0.42);
+  color: var(--gold-bright);
+  font-family: "Cinzel", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.book-format figcaption {
+  margin-top: 0.5rem;
+  color: var(--gold);
+  font-size: 1.1rem;
+}
+
+.book-details {
+  grid-area: details;
+  text-align: left;
+}
+
+.book-summary .book-eyebrow {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.75rem;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.book-summary h2 {
+  color: var(--gold-bright);
+  font-family: "Cinzel", serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.book-summary .book-format-list {
+  color: var(--muted);
+  font-size: 1.25rem;
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.book-blurb {
+  color: var(--cream);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+.book-blurb p {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0 0 1.1rem;
+  text-align: left;
+}
+
+.book-blurb .book-blurb-lead {
+  color: var(--gold-bright);
+  font-family: "Cinzel", serif;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.book-details .book-coming-soon {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin: -1.25rem 0 1.75rem;
+  text-align: left;
+}
+
+.preorder-link {
+  display: inline-block;
+  padding: 0.9rem 1.4rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background-color: var(--gold);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.preorder-link:hover:not(.preorder-link-pending) {
+  transform: translateY(-2px);
+  background-color: var(--gold-bright);
+}
+
+.preorder-link-pending {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.author-about {
+  align-items: center;
+}
+
+.author-about .pic {
+  width: min(35%, 25rem);
+  object-fit: cover;
+}
+
+.author-about .bio {
+  width: min(60%, 48rem);
+}
+
+.author-about .bio-heading {
+  color: var(--gold-bright);
+  font-family: "Cinzel", serif;
+  margin: 0 0 0.5rem;
+}
+
+.author-about .bio .author-kicker {
+  margin: 0 0 0.25rem;
+}
+
+.author-about .bio > p:not(.author-kicker) {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.author-social-links {
+  position: static;
+  justify-content: flex-start;
+  margin-top: 0.75rem;
+}
+
+.author-kicker {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+
+.contact-intro {
+  color: var(--muted);
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.contact-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 10rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(214, 165, 43, 0.35);
+  border-radius: 0.75rem;
+  background-color: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.contact-option:hover,
+.contact-option.selected {
+  border-color: var(--gold-bright);
+  background-color: var(--surface-raised);
+  transform: translateY(-2px);
+}
+
+.contact-option-icon {
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+
+.contact-option-title {
+  color: var(--gold-bright);
+  font-family: "Cinzel", serif;
+  font-size: 1.3rem;
+}
+
+.contact-page .contact-form {
+  width: min(100%, 56rem);
+  margin: 2rem auto 0;
+  padding: clamp(2rem, 5vw, 4rem);
+}
+
+.contact-page .contact-form form {
+  gap: 1.25rem;
+}
+
+.contact-field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-family: "EB Garamond", serif;
+  font-size: 1.2rem;
+}
+
+.contact-field-reader-note {
+  gap: 0.45rem;
+}
+
+.contact-field-label {
+  display: block;
+}
+
+.required-marker,
+.required-note span {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.contact-page .required-note {
+  margin: -0.5rem 0 1.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  margin: 0;
+}
+
+.contact-field select {
+  width: 100%;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--gold-deep);
+  border-radius: 5px;
+  background-color: var(--surface-raised);
+  color: var(--cream);
+  font: 1.1rem "EB Garamond", serif;
+}
+
+.contact-field-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.contact-page .contact-submit {
+  margin-top: 0.75rem;
+  padding: 1.15rem 1.5rem;
+  box-shadow: none;
+}
+
+.form-status {
+  min-height: 1.5rem;
+  color: var(--gold-bright) !important;
+  font-size: 1rem;
+  text-align: left !important;
 }
 
 input[type="text"],
 input[type="email"],
+input[type="url"],
+input[type="date"],
 textarea {
   width: 100%;
   padding: 1rem;
   margin: 1rem auto;
   box-sizing: border-box;
-  border: 1px solid #ccc;
+  border: 1px solid var(--gold-deep);
   border-radius: 5px;
   font-size: 1rem;
-  background-color: #cccccc;
+  background-color: var(--surface-raised);
+  color: var(--cream);
+}
+
+.contact-page .contact-field input,
+.contact-page .contact-field select,
+.contact-page .contact-field textarea {
+  margin: 0;
+  padding: 1rem;
+  font-size: 1.1rem;
 }
 
 textarea:focus,
-input:focus {
-  outline: none;
-  background-color: #d4d4d4;
+input:focus,
+select:focus {
+  outline: 1px solid var(--gold);
+  background-color: #342817;
 }
 
 input[name="message"] {
@@ -366,20 +790,21 @@ input[name="message"] {
 }
 
 form button {
-  background-color: #6A9955;
+  background-color: var(--gold);
+  color: var(--ink);
   border: none;
   border-radius: 50px;
   padding: 1rem;
   width: 15rem;
-  box-shadow: 0 0 1rem 1rem #252526;
+  box-shadow: 0 0 1rem 1rem var(--ink);
   font-size: 1.1rem;
   font-weight: bold;
-  font-family: 'Roboto', sans-serif
+  font-family: "EB Garamond", serif;
 }
 
 form button:hover {
-  background-color: #4caf50;
-  box-shadow: 0 0rem 0rem 0rem #252526;
+  background-color: var(--gold-bright);
+  box-shadow: 0 0 0 0 var(--ink);
   transform: translateY(5%);
 }
 
@@ -393,17 +818,17 @@ form button:hover {
 }
 
 .demos h1 {
-  color: #4caf50;
+  color: var(--gold-bright);
 }
 
 .demos h2 {
   margin-bottom: 1rem;
-  font-family: "M Plus 1 Code", sans-serif;
+  font-family: "Cinzel", serif;
 }
 
 .demos li {
   margin: 1rem;
-  font-family: 'Roboto', sans-serif;
+  font-family: "EB Garamond", serif;
   font-size: 1.1rem;
 }
 
@@ -416,11 +841,11 @@ form button:hover {
 
 
 .demo-description {
-  color: white;
+  color: var(--cream);
   border-radius: 5px;
   transition: transform 1s ease-in-out;
   padding: 2rem;
-  background-color: #1e1e1e;
+  background-color: var(--surface);
 
 }
 
@@ -446,15 +871,46 @@ form button:hover {
 }
 
 i.demo-link {
-  color: #4caf50;
+  color: var(--gold);
 
 }
 
 i.demo-link:hover {
-  color: white;
+  color: var(--gold-bright);
 }
 
 @media (max-width: 900px){
+  .book-layout {
+    grid-template-areas:
+      "summary"
+      "formats"
+      "details";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .book-formats {
+    max-width: 38rem;
+    margin: 0 auto;
+  }
+
+  .book-format img {
+    max-height: 18rem;
+  }
+
+  .book-details {
+    text-align: center;
+  }
+
+  .book-summary {
+    text-align: center;
+  }
+
+  .book-summary .book-eyebrow,
+  .book-summary .book-format-list {
+    text-align: center;
+  }
+
   .contact {
     padding: 1rem;
     flex-direction: column;
@@ -478,13 +934,9 @@ i.demo-link:hover {
 @media (max-width: 650px)  {
 
  
-  header img {
-    display: none;
-  }
-
   header h1 {
     font-size: 2rem;
-    text-align: left;
+    text-align: center;
   }
 
   .nav {
@@ -494,7 +946,7 @@ i.demo-link:hover {
     flex-direction: column;
     position: fixed;
     right: -100%;
-    background-color: rgba(0, 0, 0, .9);;
+    background-color: rgba(16, 13, 8, 0.96);
     height: 100vh;
     width: 100vw;
     visibility: hidden;
@@ -536,12 +988,12 @@ i.demo-link:hover {
     display: block;
     position: absolute;
     top: 1rem;
-    right: 1rem;
+    left: 1rem;
     background-color: transparent;
     border: none;
     margin-right: 1rem;
     font-size: 2rem;
-    color: #b267e6;
+    color: var(--gold);
   }  
 
   .about {
@@ -567,6 +1019,23 @@ i.demo-link:hover {
     width: 100%;
   }
 
+  .author-about .pic,
+  .author-about .bio {
+    width: 100%;
+  }
+
+  .author-page {
+    padding: 2rem 0 3rem;
+  }
+
+  .contact-options {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-field-row {
+    flex-direction: column;
+  }
+
   .bio-links {
     display: grid;
     gap: 2rem;
@@ -587,7 +1056,7 @@ i.demo-link:hover {
   }
 
   .links {
-    left: 2rem;
+    right: 1rem;
   }
   
 

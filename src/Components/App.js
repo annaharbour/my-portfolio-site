@@ -3,9 +3,9 @@ import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-d
 import About from './About';
 import Contact from './Contact';
 import Header from './Header';
-import Skills from './Skills';
 import Nav from './Nav';
-import Demos from './Demos';
+import Books from './Books';
+import Events from './Events';
 import './App.css';
 
 function App() {
@@ -25,9 +25,10 @@ function App() {
         <main>
           <Routes>
             <Route path="/" element={<About />} />
-            <Route path="/skills" element={<Skills />} />
+            <Route path="/books" element={<Books />} />
+            <Route path="/events" element={<Events />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/demos" element={<Demos />} />
+            <Route path="/demos" element={<Navigate to="/books" replace />} />
             <Route path="/qr" element={<Navigate to="/" />} /> 
           </Routes>
         </main>

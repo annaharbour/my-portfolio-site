@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Links from './Links';
 import { Spin as Hamburger } from 'hamburger-react';
+import Links from './Links';
 
 function Nav({ selected, handleSelection }) {
   const [isOpen, setOpen] = useState(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 650);
   
 
-  const pages = ['About', 'Skills', 'Contact', 'Demos'];
+  const pages = ['About', 'Books', 'Events', 'Contact'];
 
   const toggleNav = () => {
     setOpen(!isOpen);
@@ -33,8 +33,7 @@ function Nav({ selected, handleSelection }) {
   }, []);
 
   return (
-    <div>
-      <Links />
+    <div className="nav-container">
       <div
         className="hamburger"
         style={{ display: isSmallScreen ? 'block' : 'none' }}
@@ -44,7 +43,7 @@ function Nav({ selected, handleSelection }) {
           toggled={isOpen}
           toggle={toggleNav}
           direction="left"
-          color="#b267e6"
+          color="#d6a52b"
         />
       </div>
 
@@ -52,21 +51,16 @@ function Nav({ selected, handleSelection }) {
         <ul>
           {pages.map((page) => (
             <li key={page} onClick={() => handlePageClick(page)}>
-            {page === 'About' ? (
-                <Link to="/" className={selected === 'About' ? 'selected' : ''}>
-                  {page.toUpperCase()}
-                </Link>
-              ) : (
-                <Link
-                  to={`/${page.toLowerCase()}`}
-                  className={selected === page ? 'selected' : ''}
-                >
-                  {page.toUpperCase()}
-                </Link>
-              )}
+            <Link
+              to={page === 'About' ? '/' : `/${page.toLowerCase()}`}
+              className={selected === page ? 'selected' : ''}
+            >
+              {page.toUpperCase()}
+            </Link>
             </li>
           ))}
         </ul>
+        <Links />
       </nav>
     </div>
   );
