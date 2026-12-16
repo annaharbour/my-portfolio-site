@@ -12,6 +12,9 @@ function Events() {
         <p className="event-date">
           Spring Equinox · <time dateTime="2027-03-20">March 20, 2027</time>
         </p>
+        <p className="event-description">
+          More details coming soon.
+        </p>
       </div>
     </section>
   );
