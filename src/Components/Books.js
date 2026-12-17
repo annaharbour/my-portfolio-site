@@ -1,6 +1,8 @@
 import React from 'react';
 
-const preorderUrl = '';
+const paperbackDirectUrl = 'https://buy.stripe.com/eVq6oG39Db2c8Lb8F67wA01';
+const paperbackAmazonUrl = 'https://www.amazon.com/dp/B0HWHJNK3K';
+const hardcoverDirectUrl = 'https://buy.stripe.com/dRm14meSl6LW1iJ2gI7wA02';
 
 const bookFormats = [
   {
@@ -68,19 +70,36 @@ function Books() {
                   To complete their educations, they’ll need to survive the series of elemental killings across campus and the fatal hazing rituals of a secret society, all while under the watchful eye of the brooding spirit-slayer, Zander, who is charged with keeping the Lockwoods out of trouble, even if it means ending their lives.
                 </p>
               </div>
-              {preorderUrl ? (
-                <a className="preorder-link" href={preorderUrl} target="_blank" rel="noreferrer">
-                  Pre-order Dark Scholars
-                </a>
-              ) : (
-                <button
-                  className="preorder-link preorder-link-pending"
-                  type="button"
-                  disabled
-                >
-                  Available for Pre-order December 21st
-                </button>
-              )}
+              <section className="book-purchase-options" aria-labelledby="book-purchase-heading">
+                <h3 id="book-purchase-heading">Pre-order</h3>
+                <div className="book-purchase-links">
+                  <a className="preorder-link" href={paperbackDirectUrl} target="_blank" rel="noopener noreferrer">
+                    Paperback
+                  </a>
+                  
+                  <a className="preorder-link" href={hardcoverDirectUrl} target="_blank" rel="noopener noreferrer">
+                    Hardcover
+                  </a>
+                  {/* <p></p> */}
+                  <a
+                    className="preorder-link"
+                    href={paperbackAmazonUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Pre-order paperback on Amazon"
+                  >
+                    <i className="fa-brands fa-amazon" aria-hidden="true" /> Paperback 
+                  </a>
+                  {/* <button
+                    className="preorder-link preorder-link-pending"
+                    type="button"
+                    disabled
+                    aria-label="Hardcover on Amazon coming soon"
+                  >
+                    <i className="fa-brands fa-amazon" aria-hidden="true" /> Hardcover 
+                  </button> */}
+                </div>
+              </section>
             </div>
           </div>
         </div>

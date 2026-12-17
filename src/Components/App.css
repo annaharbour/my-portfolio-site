@@ -635,6 +635,31 @@ span.name-value {
   opacity: 0.7;
 }
 
+.book-purchase-options {
+  margin-top: 1.5rem;
+}
+
+.book-purchase-options h3 {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--gold-bright);
+}
+
+.book-purchase-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.book-purchase-links .preorder-link {
+  font-size: 1rem;
+}
+
+.book-purchase-links .fa-amazon {
+  margin-left: 0.35em;
+}
+
 .author-about {
   align-items: center;
 }
