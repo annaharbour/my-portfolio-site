@@ -29,7 +29,7 @@ function Newsletter() {
         throw new Error(result.error || 'Your subscription could not be completed. Please try again later.');
       }
 
-      setSubmissionStatus('Thank you for subscribing! Check your inbox if an email confirmation is required.');
+      setSubmissionStatus('Thank you for subscribing to Anna Harbour\'s newsletter!');
       formElement.reset();
     } catch (error) {
       setSubmissionStatus(error.message || 'Your subscription could not be completed. Please try again later.');
