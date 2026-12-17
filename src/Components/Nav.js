@@ -10,7 +10,7 @@ function Nav({ selected, handleSelection }) {
   const [isSmallScreen, setIsSmallScreen] = useState(() => window.matchMedia(MOBILE_NAV_QUERY).matches);
   
 
-  const pages = ['About', 'Books', 'Events', 'Contact'];
+  const pages = ['About', 'Books', 'Events', 'Contact', 'Newsletter'];
 
   const toggleNav = () => {
     setOpen(!isOpen);

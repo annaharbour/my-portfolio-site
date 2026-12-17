@@ -6,6 +6,7 @@ import Header from './Header';
 import Nav from './Nav';
 import Books from './Books';
 import Events from './Events';
+import Newsletter from './Newsletter';
 import './App.css';
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
             <Route path="/books" element={<Books />} />
             <Route path="/events" element={<Events />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/newsletter" element={<Newsletter />} />
             <Route path="/demos" element={<Navigate to="/books" replace />} />
             <Route path="/qr" element={<Navigate to="/" />} /> 
           </Routes>
